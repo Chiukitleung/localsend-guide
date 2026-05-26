@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LocalSend 使用教程 — Windows & Mac 互传文件</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #f5f5f7;
+    color: #1d1d1f;
+    line-height: 1.8;
+  }
+  .header {
+    background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+    color: white;
+    padding: 60px 20px;
+    text-align: center;
+  }
+  .header h1 { font-size: 2.2em; margin-bottom: 10px; }
+  .header p { font-size: 1.1em; opacity: 0.9; }
+  .container { max-width: 780px; margin: 0 auto; padding: 30px 20px 80px; }
+  .section {
+    background: white;
+    border-radius: 16px;
+    padding: 30px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+  .section h2 {
+    font-size: 1.3em;
+    color: #2c3e50;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 3px solid #3498db;
+    display: inline-block;
+  }
+  .section h3 {
+    font-size: 1.05em;
+    color: #2c3e50;
+    margin: 20px 0 10px;
+  }
+  .section p { margin: 10px 0; }
+  .step {
+    display: flex;
+    gap: 14px;
+    margin: 18px 0;
+    padding: 16px 18px;
+    background: #f8f9fa;
+    border-radius: 12px;
+    border-left: 4px solid #3498db;
+  }
+  .step-num {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    background: #3498db;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 0.95em;
+  }
+  .step-content { flex: 1; }
+  .step-content strong { color: #2c3e50; }
+  code {
+    background: #eef2f7;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.9em;
+    font-family: "SF Mono", "Menlo", "Consolas", monospace;
+    color: #e74c3c;
+  }
+  .tip {
+    background: #eaf7ee;
+    border-left: 4px solid #27ae60;
+    padding: 14px 18px;
+    border-radius: 8px;
+    margin: 14px 0;
+    font-size: 0.95em;
+  }
+  .warn {
+    background: #fef9e7;
+    border-left: 4px solid #f39c12;
+    padding: 14px 18px;
+    border-radius: 8px;
+    margin: 14px 0;
+    font-size: 0.95em;
+  }
+  .cmd-box {
+    background: #1e1e2e;
+    color: #cdd6f4;
+    padding: 14px 18px;
+    border-radius: 8px;
+    font-family: "SF Mono", "Menlo", "Consolas", monospace;
+    font-size: 0.9em;
+    margin: 10px 0;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    word-break: break-all;
+  }
+  .os-tag {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 0.8em;
+    font-weight: 600;
+    margin-right: 6px;
+  }
+  .os-win { background: #0078d4; color: white; }
+  .os-mac { background: #555; color: white; }
+  .os-both { background: #6c5ce7; color: white; }
+  .download-btn {
+    display: inline-block;
+    background: #3498db;
+    color: white;
+    padding: 12px 28px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    margin: 10px 5px;
+    transition: background 0.2s;
+  }
+  .download-btn:hover { background: #2980b9; }
+  .download-btn.green { background: #27ae60; }
+  .download-btn.green:hover { background: #219a52; }
+  .btn-group { text-align: center; margin: 16px 0; }
+  .faq-item {
+    border-bottom: 1px solid #eee;
+    padding: 14px 0;
+  }
+  .faq-item:last-child { border: none; }
+  .faq-q { font-weight: 600; color: #2c3e50; }
+  .faq-a { margin-top: 6px; font-size: 0.95em; }
+  .img-placeholder {
+    background: #eef2f7;
+    border: 2px dashed #ccc;
+    border-radius: 8px;
+    padding: 24px;
+    text-align: center;
+    color: #888;
+    font-size: 0.9em;
+    margin: 14px 0;
+  }
+  .img-placeholder .icon { font-size: 2em; margin-bottom: 6px; }
+  .footer {
+    text-align: center;
+    color: #888;
+    font-size: 0.85em;
+    padding: 30px;
+  }
+  .footer a { color: #3498db; text-decoration: none; }
+  @media (max-width: 600px) {
+    .header h1 { font-size: 1.5em; }
+    .container { padding: 16px; }
+    .section { padding: 20px; }
+    .step { flex-direction: column; gap: 8px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>📁 LocalSend 使用教程</h1>
+  <p>Windows ↔ Mac 互传文件 · 免U盘 · 免账号 · 无广告 · 免费开源</p>
+</div>
+
+<div class="container">
+
+<!-- 简介 -->
+<div class="section">
+  <h2>📖 这是什么？</h2>
+  <p>LocalSend 是一款跨平台文件传输工具，你和对方电脑在同一个局域网（比如连着同一台交换机、同一根网线出来的网络）就能直接传文件。</p>
+  <p><strong>不需要注册账号、不需要登录、没有广告、不限速、不压缩画质。</strong> 文件直接走局域网，不用经过外部服务器。</p>
+  <ul style="margin: 10px 0 0 20px; line-height: 2;">
+    <li>✅ 支持 Windows / macOS / Linux / Android / iOS</li>
+    <li>✅ 传文件、传文件夹、传文本</li>
+    <li>✅ 端到端加密</li>
+    <li>✅ 完全免费开源</li>
+    <li>✅ 自动发现设备 + 手动输入 IP 两种方式</li>
+  </ul>
+</div>
+
+<!-- 第一步：下载 -->
+<div class="section">
+  <h2>⬇️ 第一步：下载安装</h2>
+  <p>两台电脑都要装。从官网 <a href="https://localsend.org" target="_blank">localsend.org</a> 下载对应版本：</p>
+
+  <div class="btn-group">
+    <a class="download-btn" href="https://localsend.org/download/windows" target="_blank">⬇ 下载 Windows 版</a>
+    <a class="download-btn green" href="https://localsend.org/download/mac" target="_blank">⬇ 下载 macOS 版</a>
+  </div>
+
+  <h3>Windows 安装</h3>
+  <div class="step">
+    <div class="step-content">
+      下载后双击安装包，一路点"下一步"即可。<br>
+      <em>如果下载的是 .zip 压缩包，解压后直接双击 <code>localsend.exe</code> 就能用，无需安装。</em>
+    </div>
+  </div>
+
+  <h3>macOS 安装</h3>
+  <div class="step">
+    <div class="step-content">
+      下载 .dmg 文件 → 打开 → 把 LocalSend 拖进 Applications 文件夹。<br>
+      <span class="warn">⚠️ 首次打开可能提示"无法验证开发者"：去 <code>系统设置 → 隐私与安全性</code>，下面会看到"仍要打开"按钮，点击就行。</span>
+    </div>
+  </div>
+
+  <div class="tip">
+    💡 装好后先别急着关，后面会用。
+  </div>
+</div>
+
+<!-- 第二步：查IP -->
+<div class="section">
+  <h2>🔍 第二步：查 IP 地址</h2>
+  <p>两台电脑都要查自己的 IP，传给对方才能手动连接。</p>
+
+  <h3>Windows 查 IP 地址</h3>
+  <div class="step">
+    <div class="step-num">1</div>
+    <div class="step-content">按键盘 <code>Win + R</code> 打开"运行"窗口</div>
+  </div>
+  <div class="step">
+    <div class="step-num">2</div>
+    <div class="step-content">输入 <code>cmd</code> 然后回车（按确定）</div>
+  </div>
+  <div class="step">
+    <div class="step-num">3</div>
+    <div class="step-content">在黑窗口里输入 <code>ipconfig</code> 然后回车</div>
+  </div>
+  <div class="step">
+    <div class="step-num">4</div>
+    <div class="step-content">
+      找到 <strong>IPv4 地址</strong>（一般长这样：<code>192.168.x.x</code> 或 <code>10.x.x.x</code>）<br>
+      <small>如果你用的是有线网，看"以太网适配器"那一段；如果是 WiFi，看"无线局域网适配器"那一段。</small>
+    </div>
+  </div>
+
+  <div class="cmd-box">
+C:\Users\你的名字> ipconfig
+
+以太网适配器 以太网:
+   IPv4 地址 ...... : 192.168.1.105  ← 记下这个
+   子网掩码 ...... : 255.255.255.0
+   默认网关 ...... : 192.168.1.1
+  </div>
+
+  <h3>macOS 查 IP 地址</h3>
+  <div class="step">
+    <div class="step-num">1</div>
+    <div class="step-content">点击屏幕左上角的苹果图标 → <strong>系统设置</strong></div>
+  </div>
+  <div class="step">
+    <div class="step-num">2</div>
+    <div class="step-content">点击左侧 <strong>网络</strong></div>
+  </div>
+  <div class="step">
+    <div class="step-num">3</div>
+    <div class="step-content">
+      选择你正在用的网络（Wi-Fi 或 有线），就会看到 IP 地址<br>
+      <small>或者直接用更快的办法：</small>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">快</div>
+    <div class="step-content">
+      打开"终端"（<code>启动台 → 其他 → 终端</code> 或直接 Spotligh 搜"终端"），输入：
+    </div>
+  </div>
+  <div class="cmd-box">
+$ ipconfig getifaddr en0
+192.168.1.108  ← 这就是你的 IP
+  </div>
+  <div class="tip">
+    💡 <code>en0</code> 通常是 WiFi，<code>en1/en2</code> 可能是有线。如果没结果就换 <code>en1</code> 试试。<br>
+    或者直接输入 <code>ifconfig</code> 看全部网卡信息。
+  </div>
+</div>
+
+<!-- 第三步：手动连接 -->
+<div class="section">
+  <h2>🔗 第三步：手动连接（核心）</h2>
+  <p>有时候自动搜索不到另一台电脑，这时候手动输 IP 就行。</p>
+
+  <h3><span class="os-tag os-both">双方操作</span> 打开 LocalSend</h3>
+  <p>两台电脑都打开 LocalSend，你会看到主界面：</p>
+
+  <div class="step">
+    <div class="step-num">1</div>
+    <div class="step-content">
+      在 Windows 电脑上，点击左侧的 <strong>"发送"</strong> 选项卡
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">2</div>
+    <div class="step-content">
+      点击右边的 <strong>"手动连接"</strong> 按钮（像一个电脑+加号的小图标，通常在"发送"页面的右下角区域）
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">3</div>
+    <div class="step-content">
+      在弹出的输入框里，输入 Mac 电脑的 IP 地址（比如 <code>192.168.1.108</code>），然后点"确认"
+    </div>
+  </div>
+
+  <div class="img-placeholder">
+    <div class="icon">🖥️ → ✏️</div>
+    手动连接输入框：输入 Mac 的 IP 地址，点击"连接"
+  </div>
+
+  <div class="step">
+    <div class="step-num">4</div>
+    <div class="step-content">
+      如果连接成功，Mac 上的 LocalSend 会弹出一个 <strong>"允许访问"</strong> 的提示，点"同意"或"接受"
+    </div>
+  </div>
+
+  <div class="tip">
+    💡 如果搜索不到设备但能手动连接，说明局域网是通的，只是 mDNS 广播被网络限制了。手动输 IP 是正解。
+  </div>
+</div>
+
+<!-- 第四步：传文件 -->
+<div class="section">
+  <h2>📤 第四步：传文件</h2>
+
+  <div class="step">
+    <div class="step-num">1</div>
+    <div class="step-content">
+      在发送方电脑上，点击"选择文件"按钮（或者直接把文件拖进 LocalSend 窗口）
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">2</div>
+    <div class="step-content">
+      选好文件后，点击对方的设备名称（如果已经手动连接了就会显示在列表里）
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">3</div>
+    <div class="step-content">
+      接收方会弹出提示，点"保存"或"接受"，文件就开始传了
+    </div>
+  </div>
+
+  <div class="tip">
+    💡 如果经常互传，可以在设置里开启 <strong>"快速保存"</strong>，这样以后接收文件就不用每次都点确认了。<br>
+    （设置 → 接收 → 快速保存 → 开启。安全，因为只收局域网内的文件）
+  </div>
+
+  <h3>传文件夹</h3>
+  <p>选文件时点"选择文件夹"即可。对方收到后文件夹结构会完整保留。</p>
+
+  <h3>传文本（剪切板）</h3>
+  <p>点击"发送文本"，输入文字内容发送，对方可以直接复制。适合发网址、密码、代码片段。</p>
+</div>
+
+<!-- 防火墙 -->
+<div class="section">
+  <h2>🧯 常见问题 & 解决</h2>
+
+  <div class="faq-item">
+    <div class="faq-q">❓ 输入 IP 后连接不上</div>
+    <div class="faq-a">
+      <strong>Windows 防火墙拦截了</strong> — 去"控制面板 → Windows Defender 防火墙 → 允许应用通过防火墙"，找到 LocalSend 把"专用网络"打上勾。如果不在列表里，点"允许其他应用"手动添加。<br><br>
+      <strong>Mac 防火墙拦截了</strong> — 去"系统设置 → 网络 → 防火墙"，把 LocalSend 设为允许，或者直接关掉防火墙测试（用完记得开回来）。<br><br>
+      <strong>或者最简单的试法：</strong> 先暂时关掉防火墙十秒钟传完文件再打开。
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q">❓ IP 输对了但还是连不上</div>
+    <div class="faq-a">
+      检查两台电脑是不是在同一个网段。IP 的前三段要一样（比如 <code>192.168.1.x</code>），最后一段不同。如果不同，说明两台电脑不在同一子网，需要找 IT 同事配通。
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q">❓ 传大文件速度慢</div>
+    <div class="faq-a">
+      先确认是否走的 WiFi。如果是，换个 5G 频段或有线网线会快很多。LocalSend 本身不限速，瓶颈在你们的网络环境。100MB 文件理论一两秒传完。如果跑不满，试试双方都插网线。
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q">❓ 能不能不装软件让对面收文件？</div>
+    <div class="faq-a">
+      可以。LocalSend 支持"通过链接分享"：选文件后，点击发送按钮旁边的小箭头切换成"链接分享模式"，对方不用装 LocalSend，浏览器打开链接就能下载。但这种方式只能下载不能上传。
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q">❓ 传完的文件去哪了？</div>
+    <div class="faq-a">
+      Windows 默认在 <code>用户 → 文档 → LocalSend</code>。<br>
+      macOS 默认在 <code>用户 → 下载</code>。<br>
+      也可以在设置里修改保存路径。
+    </div>
+  </div>
+</div>
+
+<!-- 总结 -->
+<div class="section">
+  <h2>✅ 总结一下</h2>
+  <div class="step" style="border-left-color: #27ae60;">
+    <div class="step-content">
+      <strong>5 步搞定：</strong><br>
+      1. 两台电脑都装 LocalSend<br>
+      2. 查自己的 IP<br>
+      3. 告诉对方你的 IP<br>
+      4. 在 LocalSend 里"手动连接"输入对方的 IP<br>
+      5. 选文件 → 点设备 → 传！
+    </div>
+  </div>
+  <p style="margin-top: 16px; text-align: center;">
+    全程不用登录账号、不用开共享、不怕被人扫到文件。<br>
+    局域网直连，又快又安全 🚀
+  </p>
+</div>
+
+<div class="footer">
+  <p>LocalSend 官网：<a href="https://localsend.org" target="_blank">localsend.org</a> · GitHub：<a href="https://github.com/localsend/localsend" target="_blank">github.com/localsend/localsend</a></p>
+  <p style="margin-top: 6px;">本教程由 AI 生成，仅供参考 · 2026</p>
+</div>
+
+</div>
+</body>
+</html>
